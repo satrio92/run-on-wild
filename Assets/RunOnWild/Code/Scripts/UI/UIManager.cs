@@ -1,39 +1,38 @@
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class UIManager : MonoBehaviour
 {
-
     [SerializeField] private GameObject itemTooltip;
-    //[SerializeField] private TextMeshProUGUI itemTooltip;
+    [SerializeField] private TextMeshProUGUI TooltipText;
 
+    private RectTransform tooltipRect;
 
     private void Awake()
     {
-        itemTooltip.gameObject.SetActive(false);
-
-    }
-    void Start()
-    {
-
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-
+        itemTooltip.SetActive(false);
+        tooltipRect = itemTooltip.GetComponent<RectTransform>();
     }
 
     public void ShowTooltip(string interactPrompt)
     {
-        //itemTooltip.text = interactPrompt;
-        itemTooltip.gameObject.SetActive(true);
+        TooltipText.text = interactPrompt;
+        itemTooltip.SetActive(true);
+
+        // Force Unity langsung recalculate layout saat itu juga,
+        // jangan nunggu frame berikutnya. Ini fix untuk kasus object
+        // di dalam Layout Group yang "aktif tapi invisible" karena
+        // ukuran/posisinya belum ke-rebuild.
+        if (tooltipRect != null)
+        {
+            LayoutRebuilder.ForceRebuildLayoutImmediate(tooltipRect);
+        }
     }
 
     public void HideTooltip()
     {
-        itemTooltip.gameObject.SetActive(false);
+        itemTooltip.SetActive(false);
     }
 
     public void UpdateTooltip()
