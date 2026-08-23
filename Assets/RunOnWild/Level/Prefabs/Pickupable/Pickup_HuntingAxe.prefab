@@ -98,6 +98,7 @@ GameObject:
   - component: {fileID: 6985297544479645606}
   - component: {fileID: 2921661051907767372}
   - component: {fileID: 6860376093896852939}
+  - component: {fileID: 5570907221788011214}
   m_Layer: 6
   m_Name: Pickup_HuntingAxe
   m_TagString: Untagged
@@ -112,7 +113,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6985297544479645605}
-  m_LocalRotation: {x: 0.6687738, y: 0, z: 0, w: 0.74346596}
+  m_LocalRotation: {x: 0.7238868, y: -0.0000000014847856, z: -0.0000000014847856, w: 0.6899188}
   m_LocalPosition: {x: 49.12529, y: 0.31, z: 47.73964}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -319,3 +320,18 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &5570907221788011214
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6985297544479645605}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f431c3cc7b2de7c4983f652ca3510167, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  data: {fileID: 11400000, guid: 9e376e6f9262def40923609d8199cfe1, type: 2}
+  isInteractable: 1
+  weaponOnPlayer: {fileID: 7626522567072833184, guid: 156631febcfdbae418d48237f74a5e6c, type: 3}
