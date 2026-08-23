@@ -1,4 +1,5 @@
 using UnityEngine;
+using Game.Stats;
 
 public class PlayerController : MonoBehaviour
 {
@@ -8,9 +9,17 @@ public class PlayerController : MonoBehaviour
 
     public Transform cameraTransform;
 
+    [Header("Fall Damage")]
+    [Tooltip("Kecepatan jatuh minimum (m/s) sebelum mulai kena damage - jatuh di bawah ini dianggap aman.")]
+    [SerializeField] private float minFallSpeedForDamage = 6f;
+    [Tooltip("Pengali damage per kecepatan jatuh di atas batas aman.")]
+    [SerializeField] private float fallDamageMultiplier = 5f;
+
     private Rigidbody rb;
     private float xRotation = 0f;
     private bool isGrounded;
+    private bool wasGrounded = true;
+    private float fallVelocityY = 0f;
 
     void Start()
     {
@@ -65,12 +74,33 @@ public class PlayerController : MonoBehaviour
     {
         isGrounded = Physics.Raycast(transform.position + Vector3.up * 0.1f, Vector3.down, 1.1f);
         Debug.DrawRay(transform.position, Vector3.down * 1.1f, Color.red);
-        //if (isGrounded)
-        //{
-        //    Debug.Log("The Character Touch The Ground");
-        //} else
-        //{
-        //    Debug.Log("The Character is Floating");
-        //}
+
+        if (!isGrounded)
+        {
+            // Masih di udara - catat kecepatan jatuh paling cepat sejauh ini.
+            // Dicek di sini (bukan pas landing) karena begitu Rigidbody nyentuh
+            // tanah, velocity.y-nya sudah keburu di-redam fisika, jadi datanya
+            // tidak akurat lagi kalau baru dibaca pas isGrounded jadi true.
+            fallVelocityY = Mathf.Min(fallVelocityY, rb.velocity.y);
+        }
+
+        // Baru saja mendarat (transisi dari di udara ke di tanah).
+        if (isGrounded && !wasGrounded)
+        {
+            ApplyFallDamage(fallVelocityY);
+            fallVelocityY = 0f;
+        }
+
+        wasGrounded = isGrounded;
+    }
+
+    private void ApplyFallDamage(float velocityY)
+    {
+        float fallSpeed = Mathf.Abs(velocityY);
+        if (fallSpeed < minFallSpeedForDamage) return;
+
+        float damage = (fallSpeed - minFallSpeedForDamage) * fallDamageMultiplier;
+        PlayerStats.Instance.TakeDamage(damage);
+        Debug.Log($"[PlayerController] Fall damage: {damage:F1} (fall speed: {fallSpeed:F1} m/s)");
     }
 }
