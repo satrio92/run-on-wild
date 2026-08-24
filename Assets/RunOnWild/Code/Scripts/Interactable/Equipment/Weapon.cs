@@ -8,6 +8,16 @@
 // jadi switching (tombol Q) nggak akan sinkron begitu ada weapon ke-2.
 // Sekarang serahkan pengaturan aktif/nonaktif ke EquipmentManager,
 // biar semua weapon settingnya terpusat di satu tempat.
+//
+// FIX (tooltip nyangkut setelah pickup): Destroy(gameObject) itu TIDAK
+// instant - object baru benar-benar hilang di akhir frame, bukan langsung
+// pas baris Destroy() dieksekusi. Akibatnya, pengecekan "masih valid?" di
+// PlayerInteraction.cs yang jalan tepat setelah Interact() masih melihat
+// object ini hidup & isInteractable == true, jadi ShowTooltip() sempat
+// kepanggil lagi sebelum object beneran hancur. isInteractable = false
+// sekarang di-set duluan secara SYNCHRONOUS (langsung update, tidak
+// nunggu end-of-frame seperti Destroy), supaya pengecekan tersebut
+// langsung akurat di frame yang sama.
 
 using UnityEngine;
 
@@ -18,6 +28,12 @@ public abstract class Weapon : InteractableBase
     public override void Interact()
     {
         Debug.Log("Interact() di Weapon jalan: " + gameObject.name);
+
+        // Set duluan sebelum DestroySelf() - ini yang bikin pengecekan
+        // stillValid di PlayerInteraction.cs langsung akurat di frame yang
+        // sama, karena field biasa (beda dengan Destroy()) langsung ke-apply
+        // tanpa delay end-of-frame.
+        isInteractable = false;
 
         WeaponBase weaponBase = weaponOnPlayer.GetComponent<WeaponBase>();
         if (weaponBase != null)
