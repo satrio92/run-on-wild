@@ -8,12 +8,12 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Pills
-    second: {fileID: 2100000, guid: 51025ded0abf95249b2aaaafcacf8b99, type: 2}
+    second: {fileID: 2100000, guid: f41e916ffb54ee14e8a4bc400129b6f1, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Pills_Vial
-    second: {fileID: 2100000, guid: 11cdf474cfbb9524281f12bfe6ea0db8, type: 2}
+    second: {fileID: 2100000, guid: 8855b9125d71f204297962d72821e9a0, type: 2}
   materials:
     materialImportMode: 1
     materialName: 0
@@ -77,6 +77,7 @@ ModelImporter:
     secondaryUVMinObjectScale: 1
     secondaryUVPackMargin: 4
     useFileScale: 1
+    strictVertexDataChecks: 0
   tangentSpace:
     normalSmoothAngle: 60
     normalImportMode: 0

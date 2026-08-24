@@ -8,7 +8,7 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: ItemsAtlas02
-    second: {fileID: 2100000, guid: 815167b2bc6c19b41a10510931e76ba0, type: 2}
+    second: {fileID: 2100000, guid: 0ceed6fd12e66964391347e0c6437ad0, type: 2}
   materials:
     materialImportMode: 1
     materialName: 0
@@ -72,6 +72,7 @@ ModelImporter:
     secondaryUVMinObjectScale: 1
     secondaryUVPackMargin: 4
     useFileScale: 1
+    strictVertexDataChecks: 0
   tangentSpace:
     normalSmoothAngle: 60
     normalImportMode: 0

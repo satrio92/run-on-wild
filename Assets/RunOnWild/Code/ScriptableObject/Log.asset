@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e5cda01fd28a3fb42a58e34df57e1f7a, type: 3}
   m_Name: Log
   m_EditorClassIdentifier: 
-  name: Log
-  description: Log Tree
+  name: Wood Log
+  description: Kayu gelondongan mentah untuk bahan kerajinan bangunan
   interactPrompt: Press E to Pickup
