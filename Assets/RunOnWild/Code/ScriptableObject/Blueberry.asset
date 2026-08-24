@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   name: Blueberry
   description: Blueberry
-  interactPrompt: Press E untuk memakan blueberry
+  interactPrompt: Press E to Eat

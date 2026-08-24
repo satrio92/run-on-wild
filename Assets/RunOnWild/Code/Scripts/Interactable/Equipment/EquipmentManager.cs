@@ -54,6 +54,8 @@ public class EquipmentManager : Game.Utility.Singleton<EquipmentManager>
         ownedWeapons.Add(null); // slot 0 = Unarmed / tangan kosong
     }
 
+    private float lastUseTime = -999f;
+
     private void Update()
     {
         if (Input.GetKeyDown(switchWeaponKey))
@@ -64,6 +66,20 @@ public class EquipmentManager : Game.Utility.Singleton<EquipmentManager>
         if (Input.GetKeyDown(dropWeaponKey))
         {
             DropCurrentWeapon();
+        }
+
+        // GetMouseButton (bukan GetMouseButtonDown) supaya bisa DITAHAN untuk
+        // pemakaian berulang. Klik sekali tetap cuma kena 1x karena cooldown
+        // timer di bawah - saat baru ditekan, lastUseTime sudah lama lewat
+        // jadi langsung kena sekali, baru nunggu cooldown buat pemakaian berikutnya.
+        if (Input.GetMouseButton(0))
+        {
+            WeaponBase current = GetCurrentWeapon();
+            if (current != null && Time.time >= lastUseTime + current.UseCooldown)
+            {
+                current.Use();
+                lastUseTime = Time.time;
+            }
         }
     }
 

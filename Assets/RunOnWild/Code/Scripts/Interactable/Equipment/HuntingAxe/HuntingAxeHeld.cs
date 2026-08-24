@@ -1,6 +1,6 @@
 // ============================================================
-// FILE: Axe.cs
-// ATTACH TO: Prefab Axe_Held
+// FILE: HuntingAxeHeld.cs
+// ATTACH TO: AxeOnPlayer (object di tangan)
 // ============================================================
 
 using UnityEngine;
@@ -8,13 +8,23 @@ using UnityEngine;
 public class HuntingAxeHeld : WeaponBase
 {
     [Header("Axe Specific")]
-    [Tooltip("Kalau nanti mau axe mempercepat proses chop tree, dipakai di sini.")]
-    [SerializeField] private float chopBonusMultiplier = 1f;
+    [Tooltip("Jarak maksimum axe bisa kena target di depan (buat chop tree).")]
+    [SerializeField] private float attackRange = 3f;
 
     public override void Use()
     {
-        Debug.Log($"[HuntingAxeHeld] {WeaponName} digunakan (Damage: {Damage}).");
-        // TODO: logic serangan (raycast damage ke target di depan player),
-        // atau nanti bisa nyambung ke ChoppableTree buat bonus kecepatan chop.
+        PlaySwingAnimation();
+
+        Camera cam = Camera.main;
+        if (cam == null) return;
+
+        if (Physics.Raycast(cam.transform.position, cam.transform.forward, out RaycastHit hit, attackRange))
+        {
+            ChoppableTree tree = hit.collider.GetComponentInParent<ChoppableTree>();
+            if (tree != null)
+            {
+                tree.Chop();
+            }
+        }
     }
 }

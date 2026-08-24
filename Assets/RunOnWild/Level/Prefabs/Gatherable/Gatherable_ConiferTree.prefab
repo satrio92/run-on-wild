@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1059024121304396087}
   - component: {fileID: 974303942903438983}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Conifer Tall BOTD Billboard
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -85,7 +85,8 @@ GameObject:
   - component: {fileID: 1059204554488664495}
   - component: {fileID: 4798890386005072030}
   - component: {fileID: 6474800414615701628}
-  m_Layer: 0
+  - component: {fileID: 318185970}
+  m_Layer: 6
   m_Name: Gatherable_ConiferTree
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -99,7 +100,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1055292155633860687}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 264.36276, y: 51.41453, z: 41.166553}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -141,6 +142,26 @@ NavMeshObstacle:
   m_CarveOnlyStationary: 1
   m_Center: {x: 0, y: 0, z: 0}
   m_TimeToStationary: 0.5
+--- !u!114 &318185970
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1055292155633860687}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0fbde7e5920c93441b98b8dd5b58f8b6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  data: {fileID: 11400000, guid: 3731a44feaead1b4ea6f78a42598e985, type: 2}
+  isInteractable: 1
+  chopsRequired: 4
+  currentChops: 0
+  fallDuration: 1.2
+  fallAngle: 90
+  logPrefab: {fileID: 5644764791665743073, guid: 603eed75a1df9524fa38525b00eaaba1, type: 3}
+  delayBeforeDestroy: 0.3
 --- !u!1 &1056023395062542423
 GameObject:
   m_ObjectHideFlags: 0
@@ -152,7 +173,7 @@ GameObject:
   - component: {fileID: 1057576063552193559}
   - component: {fileID: 1068516438228747689}
   - component: {fileID: 1076880230447989767}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Conifer Tall BOTD
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -235,7 +256,7 @@ GameObject:
   m_Component:
   - component: {fileID: 212022773030808573}
   - component: {fileID: 2509939828280258094}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: ImpactTrigger
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -282,7 +303,7 @@ GameObject:
   - component: {fileID: 6420151751851361583}
   - component: {fileID: 4634940555502406904}
   - component: {fileID: 7342648295590464869}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Connifer_Piece03
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -366,7 +387,7 @@ GameObject:
   - component: {fileID: 5005254382268298879}
   - component: {fileID: 3804558581736696628}
   - component: {fileID: 4459034341370241637}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Connifer_Piece08
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -450,7 +471,7 @@ GameObject:
   - component: {fileID: 4486580856376158719}
   - component: {fileID: 159596116900262011}
   - component: {fileID: 1398190334219794754}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Connifer_Piece02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -534,7 +555,7 @@ GameObject:
   - component: {fileID: 7898625482283731752}
   - component: {fileID: 692130503930608225}
   - component: {fileID: 1659415667354371697}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Connifer_Piece04
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -620,7 +641,7 @@ GameObject:
   - component: {fileID: 7813293598897088399}
   - component: {fileID: 3539508130237602096}
   - component: {fileID: 2280701298793787496}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: FallingTree
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -737,7 +758,7 @@ GameObject:
   - component: {fileID: 6447699562529470777}
   - component: {fileID: 871157550766117628}
   - component: {fileID: 7638743967233445302}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: DefaultVisuals
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -850,7 +871,7 @@ GameObject:
   - component: {fileID: 7166393552894872972}
   - component: {fileID: 1360474355842307938}
   - component: {fileID: 2163519231042619477}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Connifer_Piece07
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -934,7 +955,7 @@ GameObject:
   - component: {fileID: 5107586250079927888}
   - component: {fileID: 4339834756424588440}
   - component: {fileID: 6268306979653591806}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Connifer_Piece05
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1018,7 +1039,7 @@ GameObject:
   - component: {fileID: 171444917727428842}
   - component: {fileID: 8882716779019719369}
   - component: {fileID: 3017623587416393567}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Connifer_Piece01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1100,7 +1121,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3071966224269325086}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: _ChoppingSegments
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1141,7 +1162,7 @@ GameObject:
   - component: {fileID: 8701680982714507655}
   - component: {fileID: 2715418211733942947}
   - component: {fileID: 4979319933615589783}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Connifer_Piece06
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1226,7 +1247,7 @@ GameObject:
   - component: {fileID: 2864308736045112612}
   - component: {fileID: 7750712877256892477}
   - component: {fileID: 8471000225873425097}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Stump
   m_TagString: Untagged
   m_Icon: {fileID: 0}
