@@ -52,6 +52,11 @@ namespace Game.UI
 
         private bool isOpen;
 
+        // Urutan tipe item per posisi slot, sekali ke-assign gak pernah
+        // berubah lagi - biar posisi item stabil, gak lompat-lompat tiap
+        // kali RefreshAll() jalan karena ada tipe baru masuk inventory.
+        private readonly List<ResourceType> knownTypes = new List<ResourceType>();
+
         private void Awake()
         {
             if (panelRoot != null)
@@ -174,23 +179,37 @@ namespace Game.UI
                 return;
             }
 
-            var ownedTypes = new List<ResourceType>();
+            // Cuma NAMBAH tipe baru yang belum pernah kelihatan ke akhir
+            // list - tipe yang udah ada posisinya gak pernah disentuh lagi
+            // di sini, jadi urutannya stabil selama-lamanya.
             foreach (ResourceType type in System.Enum.GetValues(typeof(ResourceType)))
             {
-                if (PlayerInventory.Instance.GetAmount(type) > 0)
+                if (PlayerInventory.Instance.GetAmount(type) > 0 && !knownTypes.Contains(type))
                 {
-                    ownedTypes.Add(type);
+                    knownTypes.Add(type);
                 }
             }
 
             for (int i = 0; i < slots.Length; i++)
             {
-                if (i < ownedTypes.Count)
+                if (i < knownTypes.Count)
                 {
-                    ResourceType type = ownedTypes[i];
+                    ResourceType type = knownTypes[i];
                     int amount = PlayerInventory.Instance.GetAmount(type);
-                    Sprite icon = iconDatabase != null ? iconDatabase.GetIcon(type) : null;
-                    slots[i].SetItem(type, icon, amount);
+
+                    if (amount > 0)
+                    {
+                        Sprite icon = iconDatabase != null ? iconDatabase.GetIcon(type) : null;
+                        slots[i].SetItem(type, icon, amount);
+                    }
+                    else
+                    {
+                        // Jumlahnya abis (misal dipakai semua) - slot dikosongin,
+                        // TAPI posisinya tetap direservasi buat tipe ini, gak
+                        // dipakai tipe lain, biar kalau dipickup lagi nanti
+                        // balik ke slot yang sama.
+                        slots[i].Clear();
+                    }
                 }
                 else
                 {

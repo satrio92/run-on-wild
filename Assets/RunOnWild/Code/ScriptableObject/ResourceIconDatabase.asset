@@ -13,7 +13,31 @@ MonoBehaviour:
   m_Name: ResourceIconDatabase
   m_EditorClassIdentifier: 
   entries:
-  - type: 2
+  - type: 1
     icon: {fileID: 21300000, guid: eca535cbbfc81354cac49973f9aed2dd, type: 3}
-    displayName: Log
-    data: {fileID: 11400000, guid: be638cb2d82e8e045a3079cc3e414fcd, type: 2}
+    displayName: Wood Log
+    data: {fileID: 11400000, guid: 702ff0a7ba3f6c345bb8eb5584cbed31, type: 2}
+  - type: 3
+    icon: {fileID: 21300000, guid: 5be83ab0d5a09a64f86c75686f293bfa, type: 3}
+    displayName: Apple
+    data: {fileID: 11400000, guid: 58c152b161cdd6a4ab1d82d8d7604026, type: 2}
+  - type: 7
+    icon: {fileID: 21300000, guid: c93b7a34014da2a4186f1e3b05d40d95, type: 3}
+    displayName: Energy Bar
+    data: {fileID: 11400000, guid: 6500decec458bf048aba3aac9b39b054, type: 2}
+  - type: 6
+    icon: {fileID: 21300000, guid: eab3fcfbe94d7e14aae477a984df0e7b, type: 3}
+    displayName: Large Food Can
+    data: {fileID: 11400000, guid: b8106eaf694014945a20893ea617f51a, type: 2}
+  - type: 8
+    icon: {fileID: 21300000, guid: e93de62fae2244d488f5ee306f1ccac4, type: 3}
+    displayName: Antibiotics
+    data: {fileID: 11400000, guid: bd7b8a3173932854980bc3a295c9617f, type: 2}
+  - type: 9
+    icon: {fileID: 21300000, guid: e927cb8052f5a604faf82e5ee929d8c2, type: 3}
+    displayName: Medicine Kit
+    data: {fileID: 11400000, guid: cc81f7e8dbd83cc42b675b1d394130d8, type: 2}
+  - type: 5
+    icon: {fileID: 21300000, guid: 1ac06b87277db8d4398f3489dbd89cbf, type: 3}
+    displayName: Cooked Meat
+    data: {fileID: 11400000, guid: 3cc3d42fcb056c449aa1f5fcf0ea742a, type: 2}

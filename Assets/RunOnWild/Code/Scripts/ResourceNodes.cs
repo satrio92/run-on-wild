@@ -12,15 +12,41 @@
 // Data spesifik gameplay (tipe resource, jumlah) ditaruh di sini karena
 // itu logic yang cuma relevan buat resource, bukan interactable pada umumnya.
 //
-// UPDATE (fix):
+// UPDATE (consume mode - InstantConsume vs Pickup):
+// - Sebelumnya SEMUA non-Water item otomatis masuk inventory. Sekarang
+//   dipisah lewat field baru "consumeMode":
+//     - InstantConsume: efeknya langsung diterapkan ke PlayerStats saat
+//       itu juga (persis kayak Water), item TIDAK masuk inventory sama
+//       sekali. Cocok buat tanaman liar yang "dimakan di tempat".
+//       Efeknya dibaca dari ConsumableData (data.healthAmount, dst) -
+//       assign field "data" di InteractableBase dengan asset ConsumableData,
+//       bukan InteractableData polos, kalau mode ini dipakai.
+//     - Pickup: perilaku lama, masuk ke PlayerInventory lewat AddToInventory(),
+//       dimakan/dipakai belakangan dari UI inventory.
+// - resourceType = Food dikembalikan ke enum sebagai placeholder generic
+//   buat node yang InstantConsume - karena node itu gak pernah masuk
+//   inventory, dia gak butuh identitas item yang spesifik. Kalau mau bikin
+//   banyak macam tanaman liar instant-eat dengan efek beda-beda, cukup bikin
+//   banyak ConsumableData asset beda (efeknya beda), assign resourceType = Food
+//   ke semuanya, gak perlu nambah value baru di enum tiap kali.
+// - Apple/RawMeat/Pills/MedicineKit tetap ada di enum karena mereka BUTUH
+//   identitas spesifik - mode mereka Pickup, harus kebeda-bedain di
+//   inventory (icon/nama/jumlah masing-masing).
+//
+// UPDATE (item-based inventory, sebelumnya):
+// - Water TETAP spesial: langsung diminum di tempat, tidak pernah masuk
+//   inventory sama sekali.
+// - Mekanik racun (isPoisonous) TETAP trigger pas dipetik/diinteraksi,
+//   berlaku untuk KEDUA mode (InstantConsume maupun Pickup) - kalau
+//   beracun, damage langsung dan item TIDAK masuk inventory / TIDAK
+//   diterapkan efeknya sama sekali.
+//
+// UPDATE (fix, dari sebelumnya):
 // - Water: tidak pernah habis, tidak masuk depletion/respawn logic sama sekali.
-// - Food/Wood: SetAvailable() sekarang juga mematikan Collider, bukan cuma
-//   Renderer, supaya object yang lagi "habis" benar-benar tidak bisa
-//   di-raycast/di-interact (sebelumnya tooltip "Sedang habis" masih muncul
-//   karena Collider tetap aktif walau Renderer sudah mati).
-// - enableRespawn = false sekarang benar-benar Destroy(gameObject) secara
-//   permanen (dipakai untuk log/kayu dan buah individual yang tidak respawn),
-//   bukan cuma disembunyikan lewat SetAvailable(false).
+// - SetAvailable() mematikan Collider, bukan cuma Renderer, supaya object
+//   yang lagi "habis" benar-benar tidak bisa di-raycast/di-interact.
+// - enableRespawn = false berarti Destroy(gameObject) secara permanen
+//   (dipakai untuk log/kayu dan buah individual yang tidak respawn).
 
 using System.Collections;
 using UnityEngine;
@@ -28,22 +54,43 @@ using Game.Stats;
 
 public enum ResourceType
 {
-    Food,
     Water,
-    Wood
+    Wood,
+    Food,        // placeholder generic buat node InstantConsume (gak masuk inventory)
+                 // JANGAN dipakai buat item Pickup - lihat CookedMeat/LargeFoodCan/
+                 // EnergyBar di bawah buat pattern yang benar buat item pickup.
+    Apple,
+    RawMeat,
+    CookedMeat,
+    LargeFoodCan,
+    EnergyBar,
+    Pills,
+    MedicineKit
+}
+
+public enum ConsumeMode
+{
+    Pickup,         // masuk PlayerInventory, dipakai/dimakan belakangan dari UI
+    InstantConsume  // efek langsung ke PlayerStats saat interact, tidak masuk inventory
 }
 
 public class ResourceNodes : InteractableBase
 {
     [Header("Resource Settings")]
-    [SerializeField] private ResourceType resourceType = ResourceType.Food;
+    [SerializeField] private ResourceType resourceType = ResourceType.Wood;
+    [Tooltip("Pickup = masuk inventory (butuh resourceType spesifik buat identitas). " +
+             "InstantConsume = efek langsung ke PlayerStats, tidak masuk inventory " +
+             "(baca efeknya dari ConsumableData di field 'Data' InteractableBase).")]
+    [SerializeField] private ConsumeMode consumeMode = ConsumeMode.Pickup;
+    [Tooltip("Jumlah item yang masuk inventory (mode Pickup). Diabaikan kalau " +
+             "mode InstantConsume - efeknya dari ConsumableData, bukan dari sini.")]
     [SerializeField] private float amount = 20f;
 
-    [Header("Poison Settings (khusus resourceType = Food)")]
-    [Tooltip("Kalau dicentang, resource ini BERACUN - dimakan akan mengurangi Health, " +
-             "bukan mengisi Hunger. Sengaja tidak ada tanda visual/tooltip yang membedakan " +
-             "dari makanan aman, supaya merepresentasikan skill survival 'mengenali tanaman " +
-             "aman vs beracun' - player harus belajar dari pengalaman/observasi, bukan diberi tahu sistem.")]
+    [Header("Poison Settings (khusus item makanan)")]
+    [Tooltip("Kalau dicentang, resource ini BERACUN - berlaku pas diinteraksi, di KEDUA " +
+             "consume mode: Health berkurang dan item/efek TIDAK diterapkan sama sekali. " +
+             "Sengaja tidak ada tanda visual/tooltip yang membedakan dari makanan aman, " +
+             "supaya merepresentasikan skill survival 'mengenali tanaman aman vs beracun'.")]
     [SerializeField] private bool isPoisonous = false;
     [SerializeField] private float poisonDamage = 15f;
 
@@ -63,29 +110,28 @@ public class ResourceNodes : InteractableBase
     {
         if (!isInteractable) return;
 
-        switch (resourceType)
+        if (resourceType == ResourceType.Water)
         {
-            case ResourceType.Food:
-                if (isPoisonous)
-                {
-                    PlayerStats.Instance.TakeDamage(poisonDamage);
-                    Debug.Log($"[ResourceNode] {gameObject.name} ternyata beracun! -{poisonDamage} Health.");
-                }
-                else
-                {
-                    PlayerStats.Instance.Eat(amount);
-                }
-                break;
+            PlayerStats.Instance.Drink(amount);
+            // Air tidak pernah habis - stop di sini, jangan masuk ke
+            // depletion/respawn logic di bawah sama sekali.
+            return;
+        }
 
-            case ResourceType.Water:
-                PlayerStats.Instance.Drink(amount);
-                // Air tidak pernah habis - stop di sini, jangan masuk ke
-                // depletion/respawn logic di bawah sama sekali.
-                return;
-
-            case ResourceType.Wood:
-                AddToInventory(resourceType, amount);
-                break;
+        if (isPoisonous)
+        {
+            PlayerStats.Instance.TakeDamage(poisonDamage);
+            Debug.Log($"[ResourceNode] {gameObject.name} ternyata beracun! -{poisonDamage} Health.");
+            // Sengaja TIDAK menerapkan efek/menambah inventory - kena
+            // racunnya doang, item/efeknya batal.
+        }
+        else if (consumeMode == ConsumeMode.InstantConsume)
+        {
+            ApplyInstantConsume();
+        }
+        else
+        {
+            AddToInventory(resourceType, amount);
         }
 
         if (enableRespawn)
@@ -99,6 +145,28 @@ public class ResourceNodes : InteractableBase
             // tidak pernah muncul lagi setelah diambil.
             Destroy(gameObject);
         }
+    }
+
+    /// <summary>
+    /// Terapkan efek ConsumableData langsung ke PlayerStats (mode InstantConsume).
+    /// Field "data" (dari InteractableBase) harus di-assign dengan asset
+    /// ConsumableData, bukan InteractableData polos, kalau mode ini dipakai -
+    /// kalau bukan, efeknya di-skip dengan warning.
+    /// </summary>
+    private void ApplyInstantConsume()
+    {
+        ConsumableData consumable = data as ConsumableData;
+        if (consumable == null)
+        {
+            Debug.LogWarning($"[ResourceNode] {gameObject.name} pakai ConsumeMode.InstantConsume " +
+                              "tapi field 'Data' bukan ConsumableData - efek dilewati.");
+            return;
+        }
+
+        if (consumable.hungerAmount != 0f) PlayerStats.Instance.Eat(consumable.hungerAmount);
+        if (consumable.thirstAmount != 0f) PlayerStats.Instance.Drink(consumable.thirstAmount);
+        if (consumable.healthAmount != 0f) PlayerStats.Instance.Heal(consumable.healthAmount);
+        if (consumable.staminaAmount != 0f) PlayerStats.Instance.RestoreStamina(consumable.staminaAmount);
     }
 
     // Prompt tetap ambil dari data.interactPrompt (default InteractableBase).

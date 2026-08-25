@@ -129,6 +129,16 @@ namespace Game.Stats
             SetStamina(currentStamina - staminaDrainRate * deltaTime);
         }
 
+        /// <summary>
+        /// Nambah stamina langsung dalam jumlah tetap (beda dari regen pasif
+        /// yang jalan otomatis tiap frame). Dipanggil item konsumsi macam
+        /// Pills/MedicineKit yang punya efek instan ke stamina.
+        /// </summary>
+        public void RestoreStamina(float amount)
+        {
+            SetStamina(currentStamina + amount);
+        }
+
         /// <summary>Cek apakah stamina masih cukup untuk sprint/aksi tertentu.</summary>
         public bool HasStamina(float minAmount = 1f)
         {
@@ -141,7 +151,7 @@ namespace Game.Stats
             SetHealth(currentHealth - amount);
         }
 
-        /// <summary>Dipanggil saat player istirahat/tidur di shelter.</summary>
+        /// <summary>Dipanggil saat player istirahat/tidur di shelter, atau item konsumsi yang heal.</summary>
         public void Heal(float amount)
         {
             SetHealth(currentHealth + amount);
