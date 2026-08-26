@@ -158,6 +158,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   mainMenuSceneName: Main Menu
   gameplaySceneName: Environment
+  creditsSceneName: Credits Scene
   pauseMenuUI: {fileID: 0}
 --- !u!4 &191389442
 Transform:
@@ -584,11 +585,47 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5923385249607516270, guid: ff75a26348fcabf4c860da320fb18bf1, type: 3}
       propertyPath: m_text
-      value: SETTINGS
+      value: CREDITS
+      objectReference: {fileID: 0}
+    - target: {fileID: 6595707661077383216, guid: ff75a26348fcabf4c860da320fb18bf1, type: 3}
+      propertyPath: m_SpriteState.m_PressedSprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 364b58fe54cb93d4fbc8d6ff3d295ce5, type: 3}
+    - target: {fileID: 6595707661077383216, guid: ff75a26348fcabf4c860da320fb18bf1, type: 3}
+      propertyPath: m_SpriteState.m_SelectedSprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 364b58fe54cb93d4fbc8d6ff3d295ce5, type: 3}
+    - target: {fileID: 6595707661077383216, guid: ff75a26348fcabf4c860da320fb18bf1, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6595707661077383216, guid: ff75a26348fcabf4c860da320fb18bf1, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6595707661077383216, guid: ff75a26348fcabf4c860da320fb18bf1, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 191389441}
+    - target: {fileID: 6595707661077383216, guid: ff75a26348fcabf4c860da320fb18bf1, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6595707661077383216, guid: ff75a26348fcabf4c860da320fb18bf1, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: GoToCredits
+      objectReference: {fileID: 0}
+    - target: {fileID: 6595707661077383216, guid: ff75a26348fcabf4c860da320fb18bf1, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: SceneManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6595707661077383216, guid: ff75a26348fcabf4c860da320fb18bf1, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 8451092260657095945, guid: ff75a26348fcabf4c860da320fb18bf1, type: 3}
       propertyPath: m_Name
-      value: SettingButton
+      value: CreditsButton
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ff75a26348fcabf4c860da320fb18bf1, type: 3}

@@ -12,11 +12,27 @@ public class SceneManager : MonoBehaviour
     [Tooltip("Harus persis sama kayak nama file scene & terdaftar di Build Settings.")]
     [SerializeField] private string mainMenuSceneName = "MainMenu";
     [SerializeField] private string gameplaySceneName = "Gameplay";
+    [SerializeField] private string creditsSceneName = "CreditsScene";
 
     [Header("Pause Menu (isi ini KALAU script ditaruh di scene Gameplay - kosongin di MainMenu)")]
     [SerializeField] private GameObject pauseMenuUI;
 
     private bool isPaused = false;
+
+    private void Start()
+    {
+        // Kalau script ini di scene Gameplay (pauseMenuUI ke-assign), pastiin menu
+        // disable dari awal apapun kondisi aktif/nonaktifnya di Hierarchy, dan
+        // reset state (timescale, isPaused) - ini juga otomatis kejalanin ulang
+        // tiap kali RestartLevel() reload scene ini.
+        if (pauseMenuUI != null)
+        {
+            pauseMenuUI.SetActive(false);
+            isPaused = false;
+            Time.timeScale = 1f;
+            LockCursor();
+        }
+    }
 
     private void Update()
     {
@@ -35,6 +51,11 @@ public class SceneManager : MonoBehaviour
         UnityEngine.SceneManagement.SceneManager.LoadScene(gameplaySceneName);
     }
 
+    public void GoToCredits()
+    {
+        UnityEngine.SceneManagement.SceneManager.LoadScene(creditsSceneName);
+    }
+
     public void ExitGame()
     {
 #if UNITY_EDITOR
@@ -51,6 +72,7 @@ public class SceneManager : MonoBehaviour
         isPaused = true;
         Time.timeScale = 0f;
         if (pauseMenuUI != null) pauseMenuUI.SetActive(true);
+        UnlockCursor();
     }
 
     public void ResumeGame()
@@ -58,6 +80,7 @@ public class SceneManager : MonoBehaviour
         isPaused = false;
         Time.timeScale = 1f;
         if (pauseMenuUI != null) pauseMenuUI.SetActive(false);
+        LockCursor();
     }
 
     public void RestartLevel()
@@ -71,5 +94,19 @@ public class SceneManager : MonoBehaviour
     {
         Time.timeScale = 1f; // reset sebelum pindah scene
         UnityEngine.SceneManagement.SceneManager.LoadScene(mainMenuSceneName);
+    }
+
+    // ===================== CURSOR HELPERS =====================
+
+    private void LockCursor()
+    {
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+    }
+
+    private void UnlockCursor()
+    {
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
     }
 }
