@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4327148016753115526}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: ForearmTwist.2.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -40,7 +40,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1397120984152750213}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Camera
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -71,7 +71,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3755141545845929767}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Thumb.2.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -103,7 +103,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2393277869123202557}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Root
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -138,7 +138,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5150830270501189111}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Index.3.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -169,7 +169,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6995846000395437523}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Pinky.1.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -201,7 +201,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2040012414223247446}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Index.1.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -233,7 +233,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5862038812722256671}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Thumb.1.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -265,7 +265,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7192667284600198520}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Ring.1.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -297,7 +297,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5994047954642458229}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: ForearmTwist.4.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -328,7 +328,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3237468166517834460}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Middle.2.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -360,7 +360,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8657224838070001789}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: ForearmTwist.4.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -391,7 +391,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6538442531061932708}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Index.1.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -423,7 +423,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 287691899980670175}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Ring.2.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -455,7 +455,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1554204066621761151}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Middle.3.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -486,7 +486,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3293204332381729600}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Middle.2.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -518,7 +518,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4293932393735652773}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Thumb.3.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -549,7 +549,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3996103153150961429}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: ForearmTwist.1.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -583,7 +583,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4953468539787832933}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Thumb.3.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -614,7 +614,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3139515865790933953}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Index.2.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -646,7 +646,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7632158665510685960}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: ForearmTwist.3.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -677,7 +677,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5895630520569836948}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Thumb.2.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -711,7 +711,7 @@ GameObject:
   - component: {fileID: 5172351789311237319}
   - component: {fileID: 1236183503481947837}
   - component: {fileID: 7823945547861750794}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: FP_Spear
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -772,6 +772,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weaponName: Spear
   damage: 10
+  pickupPrefab: {fileID: 3268478214462717983, guid: c463341f98e1a18469fe767f40961940, type: 3}
+  icon: {fileID: 21300000, guid: 7444c664c7e43674bb8d0df61071498d, type: 3}
+  swingDuration: 0.2
+  swingRotationOffset: {x: -60, y: 0, z: 0}
+  thrustOutDuration: 0.08
+  thrustBackDuration: 0.15
+  thrustOffset: {x: 0, y: -0.08, z: 0.2}
+  thrustRotationOffset: {x: 15, y: 0, z: 0}
+  anticipationOffset: 0.05
+  useCooldown: 0.5
+  attackRange: 2.5
 --- !u!1 &5552290251864222520
 GameObject:
   m_ObjectHideFlags: 0
@@ -781,7 +792,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1076275689929349515}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: ForearmTwist.2.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -813,7 +824,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3021479055638789431}
   - component: {fileID: 6283631877538058618}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Wooden Spear
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -943,7 +954,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1505010674064413346}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Hand.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -979,7 +990,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5275905842407693046}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: UpperArm.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1011,7 +1022,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8057714233817928295}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Pinky.2.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1043,7 +1054,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5782748570644893227}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Index.3.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1074,7 +1085,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8438506941525739609}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Ring.2.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1106,7 +1117,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4249028134913884351}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Middle.1.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1138,7 +1149,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4119136566393493215}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: ForearmTwist.1.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1173,7 +1184,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1046908070043387975}
   - component: {fileID: 6933635499084658060}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: LeftArm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1303,7 +1314,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1142887593149034928}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Index.2.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1335,7 +1346,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8236216951036518577}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Forearm.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1368,7 +1379,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5880548702109208772}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Ring.1.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1400,7 +1411,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7292585244525226358}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Ring.3.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1431,7 +1442,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7955325048432885587}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Spear
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1462,7 +1473,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1601394418367704221}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: ForearmTwist.3.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1493,7 +1504,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8233697234050888226}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Ring.3.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1525,7 +1536,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1248256377668410412}
   - component: {fileID: 531732048758088104}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: RightArm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1655,7 +1666,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3747786606673930043}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Pinky.1.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1687,7 +1698,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4858942502220550158}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Pinky.2.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1719,7 +1730,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 119331408599949559}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Forearm.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1752,7 +1763,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4503403624167664146}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Middle.3.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1783,7 +1794,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7470499318463221763}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Thumb.1.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1815,7 +1826,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5285221036265180448}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Middle.1.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1847,7 +1858,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7702406043537628569}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: UpperArm.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1879,7 +1890,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1019882241690161996}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Pinky.3.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1910,7 +1921,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2002860262355952091}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Pinky.3.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1941,7 +1952,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7091306862320733838}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Hand.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}

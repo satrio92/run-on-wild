@@ -41,3 +41,23 @@ MonoBehaviour:
     icon: {fileID: 21300000, guid: 1ac06b87277db8d4398f3489dbd89cbf, type: 3}
     displayName: Cooked Meat
     data: {fileID: 11400000, guid: 3cc3d42fcb056c449aa1f5fcf0ea742a, type: 2}
+  - type: 10
+    icon: {fileID: 21300000, guid: 376bf224f13eb7f4dafab917774b689e, type: 3}
+    displayName: Leather
+    data: {fileID: 11400000, guid: 656e7729d393d6e408ede879e958b4d0, type: 2}
+  - type: 11
+    icon: {fileID: 21300000, guid: c8e5001c6063af147b285d0e616d964d, type: 3}
+    displayName: Leather
+    data: {fileID: 11400000, guid: cfc829f2e79ec4c46a4b95d92943fe86, type: 2}
+  - type: 12
+    icon: {fileID: 21300000, guid: e87ac19c8376a944fba669ef57c08c0d, type: 3}
+    displayName: Bandage
+    data: {fileID: 11400000, guid: c0487380910582247b307a760ff79a8b, type: 2}
+  - type: 14
+    icon: {fileID: 21300000, guid: ece90ada9fcd5cd459c5f07f5caf34e1, type: 3}
+    displayName: Campfire Kit
+    data: {fileID: 11400000, guid: c0487380910582247b307a760ff79a8b, type: 2}
+  - type: 13
+    icon: {fileID: 21300000, guid: 255955853bacd0b439478eb97ffa25d9, type: 3}
+    displayName: Stone Axe
+    data: {fileID: 11400000, guid: 9e376e6f9262def40923609d8199cfe1, type: 2}

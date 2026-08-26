@@ -99,6 +99,7 @@ namespace Game.UI
                 if (slot == null) continue;
                 slot.OnSlotHoverEnter += HandleSlotHoverEnter;
                 slot.OnSlotHoverExit += HandleSlotHoverExit;
+                slot.OnSlotClicked += HandleSlotClicked;
             }
         }
 
@@ -111,6 +112,7 @@ namespace Game.UI
                 if (slot == null) continue;
                 slot.OnSlotHoverEnter -= HandleSlotHoverEnter;
                 slot.OnSlotHoverExit -= HandleSlotHoverExit;
+                slot.OnSlotClicked -= HandleSlotClicked;
             }
         }
 
@@ -170,6 +172,63 @@ namespace Game.UI
         {
             if (tooltip == null) return;
             tooltip.Hide();
+        }
+
+        /// <summary>
+        /// Klik slot = pakai/makan 1 item. Efeknya dibaca dari ConsumableData
+        /// (lewat iconDatabase) dan diterapkan ke PlayerStats. Kalau item itu
+        /// bukan ConsumableData (misal Wood), gak ada efek yang diterapkan -
+        /// klik-nya diabaikan begitu aja.
+        /// </summary>
+        private void HandleSlotClicked(InventorySlotUI slot)
+        {
+            ConsumeItem(slot.ItemType);
+
+            // Update tooltip di tempat (bukan nunggu hover ulang) - mouse
+            // kemungkinan besar masih di atas slot yang sama pas ngeklik.
+            if (tooltip == null || iconDatabase == null) return;
+
+            int newAmount = PlayerInventory.Instance.GetAmount(slot.ItemType);
+            if (newAmount > 0)
+            {
+                InteractableData data = iconDatabase.GetData(slot.ItemType);
+                tooltip.Show(data, newAmount, slot.transform.position);
+            }
+            else
+            {
+                tooltip.Hide();
+            }
+        }
+
+        private void ConsumeItem(ResourceType type)
+        {
+            if (iconDatabase == null || PlayerInventory.Instance == null) return;
+
+            InteractableData itemData = iconDatabase.GetData(type);
+            ConsumableData consumable = itemData as ConsumableData;
+
+            if (consumable == null)
+            {
+                // Item ini gak punya efek konsumsi (misal Wood) - klik-nya
+                // gak ngapa-ngapain. Ganti Debug.Log ini nanti kalau mau
+                // dikasih feedback UI (misal shake animation "gak bisa dipakai").
+                Debug.Log($"[InventoryUI] {type} bukan item yang bisa dipakai/dimakan.");
+                return;
+            }
+
+            if (!PlayerInventory.Instance.TryConsume(type, 1))
+            {
+                return;
+            }
+
+            if (consumable.healthAmount != 0f) PlayerStats.Instance.Heal(consumable.healthAmount);
+            if (consumable.staminaAmount != 0f) PlayerStats.Instance.RestoreStamina(consumable.staminaAmount);
+            if (consumable.hungerAmount != 0f) PlayerStats.Instance.Eat(consumable.hungerAmount);
+            if (consumable.thirstAmount != 0f) PlayerStats.Instance.Drink(consumable.thirstAmount);
+
+            Debug.Log($"[InventoryUI] Pakai 1x {type} - Health {consumable.healthAmount:+0;-0;0}, " +
+                      $"Stamina {consumable.staminaAmount:+0;-0;0}, Hunger {consumable.hungerAmount:+0;-0;0}, " +
+                      $"Thirst {consumable.thirstAmount:+0;-0;0}");
         }
 
         private void RefreshAll()

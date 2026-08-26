@@ -173,11 +173,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   data: {fileID: 11400000, guid: bd7b8a3173932854980bc3a295c9617f, type: 2}
   isInteractable: 1
-  resourceType: 2
+  resourceType: 8
   consumeMode: 0
   amount: 1
   isPoisonous: 0
   poisonDamage: 15
-  enableRespawn: 1
+  enableRespawn: 0
   respawnTime: 30
   visualToHide: {fileID: 0}

@@ -24,7 +24,7 @@ using Game.Utility;
 
 namespace Game.UI
 {
-    public class InventorySlotUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+    public class InventorySlotUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
     {
         [Header("Refs (opsional, auto-assign kalau kosong)")]
         [SerializeField] private Image icon;
@@ -38,9 +38,10 @@ namespace Game.UI
         public bool HasItem { get; private set; }
 
         // InventoryUI subscribe ke ini buat tau kapan harus munculin/
-        // nyembunyiin tooltip.
+        // nyembunyiin tooltip, dan kapan slot ini diklik (buat pakai/makan item).
         public event Action<InventorySlotUI> OnSlotHoverEnter;
         public event Action<InventorySlotUI> OnSlotHoverExit;
+        public event Action<InventorySlotUI> OnSlotClicked;
 
         private void Awake()
         {
@@ -111,6 +112,12 @@ namespace Game.UI
         {
             if (!HasItem) return;
             OnSlotHoverExit?.Invoke(this);
+        }
+
+        public void OnPointerClick(PointerEventData eventData)
+        {
+            if (!HasItem) return;
+            OnSlotClicked?.Invoke(this);
         }
     }
 }

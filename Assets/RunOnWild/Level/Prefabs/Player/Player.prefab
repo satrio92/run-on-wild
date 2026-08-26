@@ -15,7 +15,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &8789469709949869572
 Transform:
   m_ObjectHideFlags: 0
@@ -46,7 +46,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &7871346790419243798
 Transform:
   m_ObjectHideFlags: 0
@@ -85,7 +85,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &4996423377549471690
 Transform:
   m_ObjectHideFlags: 0
@@ -166,6 +166,7 @@ MonoBehaviour:
   interactableLayer:
     serializedVersion: 2
     m_Bits: 64
+  holdDuration: 1.5
   playerCamera: {fileID: 2761689018428917105}
   uiManager: {fileID: 0}
   chopProgressUI: {fileID: 0}
@@ -205,7 +206,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &8357259974875502342
 Transform:
   m_ObjectHideFlags: 0
@@ -281,14 +282,6 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 7871346790419243798}
     m_Modifications:
-    - target: {fileID: 842511733, guid: 156631febcfdbae418d48237f74a5e6c, type: 3}
-      propertyPath: icon
-      value: 
-      objectReference: {fileID: 21300000, guid: 255955853bacd0b439478eb97ffa25d9, type: 3}
-    - target: {fileID: 842511733, guid: 156631febcfdbae418d48237f74a5e6c, type: 3}
-      propertyPath: pickupPrefab
-      value: 
-      objectReference: {fileID: 6985297544479645605, guid: bdbf5d68780dd4644a75d05b27eab18a, type: 3}
     - target: {fileID: 7626522567072833184, guid: 156631febcfdbae418d48237f74a5e6c, type: 3}
       propertyPath: m_Name
       value: FP_HuntingAxe
@@ -407,14 +400,6 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6549658140073169184, guid: eeeceb44652a1314096bacc1d3eaebf1, type: 3}
-      propertyPath: icon
-      value: 
-      objectReference: {fileID: 21300000, guid: 8779dbc83d05af8469887b16fcb3a5b7, type: 3}
-    - target: {fileID: 6549658140073169184, guid: eeeceb44652a1314096bacc1d3eaebf1, type: 3}
-      propertyPath: pickupPrefab
-      value: 
-      objectReference: {fileID: 9210682704860600874, guid: 19dae350f2b0a09418e05eb37fa4a003, type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: eeeceb44652a1314096bacc1d3eaebf1, type: 3}
 --- !u!4 &402266014631744119 stripped
@@ -481,14 +466,6 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7823945547861750794, guid: 83c3a1762cd7bdf4db1a0a591180749d, type: 3}
-      propertyPath: icon
-      value: 
-      objectReference: {fileID: 21300000, guid: 7444c664c7e43674bb8d0df61071498d, type: 3}
-    - target: {fileID: 7823945547861750794, guid: 83c3a1762cd7bdf4db1a0a591180749d, type: 3}
-      propertyPath: pickupPrefab
-      value: 
-      objectReference: {fileID: 3268478214462717983, guid: c463341f98e1a18469fe767f40961940, type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 83c3a1762cd7bdf4db1a0a591180749d, type: 3}
 --- !u!4 &9223153383634124769 stripped

@@ -65,7 +65,16 @@ public enum ResourceType
     LargeFoodCan,
     EnergyBar,
     Pills,
-    MedicineKit
+    MedicineKit,
+
+    // crafting ingredients (baru)
+    Stone,
+    Leather,
+
+    // crafting results (baru)
+    Bandage,
+    StoneAxe,
+    CampfireKit
 }
 
 public enum ConsumeMode

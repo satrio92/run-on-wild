@@ -154,6 +154,6 @@ MonoBehaviour:
   amount: 1
   isPoisonous: 0
   poisonDamage: 15
-  enableRespawn: 1
+  enableRespawn: 0
   respawnTime: 30
   visualToHide: {fileID: 0}

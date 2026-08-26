@@ -11,6 +11,10 @@
 // Pakai Dictionary<ResourceType, int> biar simpel - cukup buat nyimpen
 // "punya berapa banyak tiap jenis resource", belum perlu slot-based
 // inventory system yang lebih kompleks untuk scope skripsi ini.
+//
+// UPDATE (crafting): tambah TryCraft() - manfaatin HasEnough/TryConsume/
+// AddItem yang udah ada, jadi gak ada logic baru yang beneran baru, cuma
+// orkestrasi 3 method lama buat 1 resep CraftingRecipe.
 
 using System;
 using System.Collections.Generic;
@@ -78,6 +82,34 @@ namespace Game.Stats
 
             items[type] -= requiredAmount;
             OnItemChanged?.Invoke(type, items[type]);
+            return true;
+        }
+
+        /// <summary>
+        /// Coba craft 1 resep. Cek SEMUA ingredient cukup dulu sebelum
+        /// motong apapun (jadi kalau ingredient ke-3 kurang, ingredient
+        /// 1-2 gak ke-consume sia-sia). Return true kalau berhasil.
+        /// </summary>
+        public bool TryCraft(CraftingRecipe recipe)
+        {
+            if (recipe == null) return false;
+
+            foreach (var ingredient in recipe.ingredients)
+            {
+                if (!HasEnough(ingredient.type, ingredient.amount))
+                {
+                    return false;
+                }
+            }
+
+            foreach (var ingredient in recipe.ingredients)
+            {
+                TryConsume(ingredient.type, ingredient.amount);
+            }
+
+            AddItem(recipe.resultType, recipe.resultAmount);
+
+            Debug.Log($"[PlayerInventory] Craft berhasil: +{recipe.resultAmount} {recipe.resultType}");
             return true;
         }
     }

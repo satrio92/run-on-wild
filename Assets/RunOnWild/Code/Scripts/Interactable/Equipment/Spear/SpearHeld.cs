@@ -7,9 +7,22 @@ using UnityEngine;
 
 public class SpearHeld : WeaponBase
 {
+    [Header("Spear Specific")]
+    [Tooltip("Jarak jangkauan thrust - lebih jauh dari knife karena spear itu senjata jarak menengah.")]
+    [SerializeField] private float attackRange = 2.5f;
+
     public override void Use()
     {
-        Debug.Log($"[SpearHeld] {WeaponName} digunakan (Damage: {Damage}).");
-        // TODO: logic serangan jarak dekat/lempar, dsb.
+        PlayThrustAnimation();
+
+        Camera cam = Camera.main;
+        if (cam == null) return;
+
+        if (Physics.Raycast(cam.transform.position, cam.transform.forward, out RaycastHit hit, attackRange))
+        {
+            // TODO: ganti Debug.Log ini kalau Animal script udah ada
+            // Contoh nanti: hit.collider.GetComponentInParent<Animal>()?.TakeDamage(Damage);
+            Debug.Log($"[SpearHeld] Kena {hit.collider.name} - Damage: {Damage}");
+        }
     }
 }
