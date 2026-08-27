@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 418afad1083be164f9b5221d67bd5d5d, type: 3}
+  m_Name: ResourceInfo_Pills
+  m_EditorClassIdentifier: 
+  resourceName: Piils
+  icon: {fileID: 21300000, guid: e93de62fae2244d488f5ee306f1ccac4, type: 3}
+  description: Obat-obatan untuk memulihkan darah dalam jumlah sedang dan dapat digunakan
+    sebagai bahan crafting Bandage.
+  effectText: +25 HP

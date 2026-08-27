@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb29c4e01e7d78d4b9f7928c02bd0c04, type: 3}
+  m_Name: CraftingInfo_Bandage
+  m_EditorClassIdentifier: 
+  resultName: Bandage
+  resultIcon: {fileID: 21300000, guid: e87ac19c8376a944fba669ef57c08c0d, type: 3}
+  requiredResources:
+  - icon: {fileID: 21300000, guid: e93de62fae2244d488f5ee306f1ccac4, type: 3}
+    amount: 1
+  - icon: {fileID: 21300000, guid: c8e5001c6063af147b285d0e616d964d, type: 3}
+    amount: 2
