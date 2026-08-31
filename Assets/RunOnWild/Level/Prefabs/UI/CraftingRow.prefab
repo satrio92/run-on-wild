@@ -733,7 +733,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.1764706}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.5019608}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -806,5 +806,7 @@ MonoBehaviour:
   resultNameText: {fileID: 2525738314885093968}
   ingredientsText: {fileID: 8535359779431160727}
   craftButton: {fileID: 5550023733725256584}
-  enoughColorHex: '#8BC34A'
-  missingColorHex: '#E57373'
+  enoughColor: {r: 0.31174305, g: 0.4943396, b: 0.099800624, a: 1}
+  missingColor: {r: 0.6981132, g: 0.1040583, b: 0.1040583, a: 1}
+  enoughColorHex: '#4F7E19'
+  missingColorHex: '#B21B1B'

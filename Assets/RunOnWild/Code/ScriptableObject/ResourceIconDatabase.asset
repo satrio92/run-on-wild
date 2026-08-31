@@ -43,7 +43,7 @@ MonoBehaviour:
     data: {fileID: 11400000, guid: 3cc3d42fcb056c449aa1f5fcf0ea742a, type: 2}
   - type: 10
     icon: {fileID: 21300000, guid: 376bf224f13eb7f4dafab917774b689e, type: 3}
-    displayName: Leather
+    displayName: Stone
     data: {fileID: 11400000, guid: 656e7729d393d6e408ede879e958b4d0, type: 2}
   - type: 11
     icon: {fileID: 21300000, guid: c8e5001c6063af147b285d0e616d964d, type: 3}

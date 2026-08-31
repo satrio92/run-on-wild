@@ -34,6 +34,8 @@ namespace Game.UI
         [SerializeField] private Button craftButton;
 
         [Header("Warna status bahan")]
+        [SerializeField] private Color enoughColor = new Color(0.545f, 0.765f, 0.290f); // #8BC34A
+        [SerializeField] private Color missingColor = new Color(0.898f, 0.451f, 0.451f); // #E57373
         [SerializeField] private string enoughColorHex = "#8BC34A";
         [SerializeField] private string missingColorHex = "#E57373";
 
